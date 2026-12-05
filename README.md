@@ -1,0 +1,56 @@
+# cparr
+
+Bash loadable builtin written in Zig to efficiently copy indexed arrays.
+
+`cparr` exposes bash internals with the goal of supplying a fast method to copy an array.
+
+It uses bash internal function `array_copy()` to achieve this, with a bunch of input validation sandwiching it.
+
+Developed to speed up base frame initialization in [gameserver](https://github.com/Vision940/gameserver).
+
+Written in Zig because it's cool and I'm learning.
+
+## Help Text
+
+```bash
+> help cparr
+cparr: cparr [-hv] src dest
+    Copy an indexed array.
+        Deeply copies source array into destination.
+        Preserves indices of source array.
+        Creates destination if it does not exist.
+        Only overwrites existing destination if it is an indexed array.
+        Source array can be a nameref, but not destination.
+
+        Options:
+          -h/--help       print help
+          -v/--version    print cparr version
+
+        Exit Status:
+        Returns success unless an invalid option is supplied or an error occurs.
+```
+
+## Building
+
+To build, just run `zig build` at project root.
+
+For a specific (non-5.3) bash version, run the build with `-Dbash-version=X.Y`.
+
+Note that the version specification does nothing at the moment besides change the generated library name. Support for bash since 4.3+ is still to come.
+
+Building with the `-Doptimize` flag set to `ReleaseFast` or `ReleaseSmall` is recommended.
+
+## Running
+
+Once the library is built, follow these steps to use it:
+
+```bash
+enable -f ./zig-out/lib/cparr cparr
+help cparr
+type cparr
+```
+
+The `tests/` directory has some interesting scripts to run to test/compare `cparr` to native bash copying.
+
+For more on enabling loadable builtins, check out the bash [manual](https://www.gnu.org/software/bash/manual/html_node/Bash-Builtins.html#index-enable) or run `help enable` in a bash shell.
+
