@@ -14,9 +14,13 @@
 //
 
 const std = @import("std");
-const bltin = @import("builtin.zig");
+
 const arr = @import("array.zig");
+const bash = @import("bash.zig");
+const bltin = @import("builtin.zig");
+
 const build_opts = @import("build_options");
+
 
 fn printVersion() void {
     const version_text = std.fmt.comptimePrint(
@@ -184,11 +188,14 @@ export fn cparr_builtin(list: [*c]bltin.WORD_LIST) c_int {
 }
 
 export fn cparr_builtin_load(_: [*c]u8) c_int {
+    if (!bash.bashVersionRange("4.4", "5.3")) {
+        bltin.builtin_error("incompatible bash version");
+        return 0;
+    }
     return 1;
 }
 
-export fn cparr_builtin_unload(_: [*c]u8) void {
-}
+export fn cparr_builtin_unload(_: [*c]u8) void {}
 
 export var cparr_doc = [_][*c]u8{
     @constCast("Copy an indexed array."),

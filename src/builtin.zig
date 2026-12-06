@@ -38,10 +38,13 @@ pub const struct_builtin = extern struct {
 // Bash Functions
 pub extern fn reset_internal_getopt() void;
 pub extern fn internal_getopt([*c]WORD_LIST, [*c]u8) c_int;
+
 pub extern fn builtin_help() void;
 pub extern fn builtin_usage() void;
 pub extern fn builtin_error([*c]const u8, ...) void;
 pub extern fn builtin_warning([*c]const u8, ...) void;
+
+pub extern fn shell_version_string() [*c]u8;
 
 // Bash Variables
 pub extern var loptend: [*c]WORD_LIST;

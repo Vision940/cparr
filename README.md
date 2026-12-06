@@ -10,6 +10,8 @@ Developed to speed up base frame initialization in [gameserver](https://github.c
 
 Written in Zig because it's cool and I'm learning.
 
+Compatible with bash 4.4 and up.
+
 ## Help Text
 
 ```bash
@@ -33,10 +35,6 @@ cparr: cparr [-hv] src dest
 ## Building
 
 To build, just run `zig build` at project root.
-
-For a specific (non-5.3) bash version, run the build with `-Dbash-version=X.Y`.
-
-Note that the version specification does nothing at the moment besides change the generated library name. Support for bash since 4.3+ is still to come.
 
 Building with the `-Doptimize` flag set to `ReleaseFast` or `ReleaseSmall` is recommended.
 
