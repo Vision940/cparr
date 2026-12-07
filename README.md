@@ -1,4 +1,13 @@
+<p align="center">
+  <a href="https://github.com/VisionEngine">
+    <img src="https://raw.githubusercontent.com/VisionEngine/.github/main/assets/vision-engine.png"
+         alt="Vision Engine" width="400">
+  </a>
+</p>
+
 # cparr
+
+[![CI](https://github.com/Vision940/cparr/actions/workflows/ci.yml/badge.svg)](https://github.com/Vision940/cparr/actions/workflows/ci.yml)
 
 Bash loadable builtin written in Zig to efficiently copy indexed arrays.
 
