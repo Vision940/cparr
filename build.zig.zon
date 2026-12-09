@@ -1,6 +1,6 @@
 .{
     .name = .cparr,
-    .version = "1.0.0",
+    .version = "1.0.1",
     .fingerprint = 0x9998f06f2d6eecc7, // Changing this has security and trust implications.
     .minimum_zig_version = "0.17.1",
     .paths = .{
