@@ -45,14 +45,14 @@ cparr: cparr [-hv] src dest
 
 To build, just run `zig build` at project root.
 
-Building with the `-Doptimize` flag set to `ReleaseFast` or `ReleaseSmall` is recommended.
+Building with the `-Doptimize` flag set to `fast` or `small` is recommended.
 
 ## Running
 
 Once the library is built, follow these steps to use it:
 
 ```bash
-enable -f ./zig-out/lib/cparr cparr
+enable -f "$(dev/select-library zig-out cparr)" cparr
 help cparr
 type cparr
 ```
