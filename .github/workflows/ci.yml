@@ -41,7 +41,7 @@ jobs:
         run: zig build
 
       - name: Test Bash compatibility
-        uses: Vision940/bash-compat@v1.0.0
+        uses: Vision940/bash-compat@v1.0.1
         with:
           versions: '4.4,5.0,5.1,5.2,5.3'
           command: tests/cparr.bash
