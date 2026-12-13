@@ -27,18 +27,19 @@ Compatible with bash 4.4 and up.
 > help cparr
 cparr: cparr [-hv] src dest
     Copy an indexed array.
-        Deeply copies source array into destination.
-        Preserves indices of source array.
-        Creates destination if it does not exist.
-        Only overwrites existing destination if it is an indexed array.
-        Source array can be a nameref, but not destination.
 
-        Options:
-          -h/--help       print help
-          -v/--version    print cparr version
+    Deeply copies source array into destination.
+    Preserves indices of source array.
+    Creates destination if it does not exist.
+    Only overwrites existing destination if it is an indexed array.
+    Source array can be a nameref, but not destination.
 
-        Exit Status:
-        Returns success unless an invalid option is supplied or an error occurs.
+    Options:
+      -h/--help       print help
+      -v/--version    print cparr version
+
+    Exit Status:
+    Returns success unless an invalid option is supplied or an error occurs.
 ```
 
 ## Building
